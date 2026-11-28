@@ -11,6 +11,11 @@
 name: Build OpenWrt-RAX3000M
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'build-trigger.txt'
   repository_dispatch:
   workflow_dispatch:
     inputs:
@@ -159,8 +164,8 @@ jobs:
       run: |
         curl -fsSL git.io/file-transfer | sh
         ./transfer wet -s -p 16 --no-progress ${FIRMWARE} 2>&1 | tee wetransfer.log
-        echo "::warning file=wetransfer.com::$(cat wetransfer.log | grep https)"
-        echo "url=$(cat wetransfer.log | grep https | cut -f3 -d" ")" >>$GITHUB_OUTPUT
+        echo "::warning file=wetransfer.com::$(cat cowtransfer.log | grep https)"
+        echo "url=$(cat cowtransfer.log | grep https | cut -f3 -d" ")" >>$GITHUB_OUTPUT
 
     - name: Generate release tag
       id: tag
