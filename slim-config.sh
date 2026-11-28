@@ -21,15 +21,16 @@ pattern = re.compile(
 )
 
 removed = []
-with open(path, 'r', encoding='utf-8', errors='surrogateescape') as f:
+with open(path, 'r', encoding='utf-8', errors='surrogateescape', newline='') as f:
     lines = f.readlines()
 
-with open(path, 'w', encoding='utf-8', errors='surrogateescape') as f:
+with open(path, 'w', encoding='utf-8', errors='surrogateescape', newline='') as f:
     for line in lines:
-        stripped = line.rstrip('\n')
+        stripped = line.rstrip('\r\n')
         m = pattern.match(stripped)
         if m:
-            f.write('# %s is not set\n' % m.group(1))
+            ending = '\r\n' if line.endswith('\r\n') else '\n'
+            f.write('# %s is not set%s' % (m.group(1), ending))
             removed.append(m.group(1))
         else:
             f.write(line)
