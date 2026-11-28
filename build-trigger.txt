@@ -1,3 +1,4 @@
-rebuild 2026-11-28T06:22:16Z
+rebuild 2026-11-28T06:51:04Z
 partition: 110MB
 plugins: full (no slim)
+gecoosac: akari263/openwrt-gecoosac patched
