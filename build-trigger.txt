@@ -1,0 +1,3 @@
+rebuild 2026-11-28T06:22:16Z
+partition: 110MB
+plugins: full (no slim)
