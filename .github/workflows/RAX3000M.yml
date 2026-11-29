@@ -50,9 +50,9 @@ jobs:
       uses: actions/cache@v4
       with:
         path: .ccache
-        key: ${{ runner.os }}-ccache-rax3000m-${{ hashFiles('RAX3000m.config') }}
+        key: ${{ runner.os }}-ccache-v2-rax3000m-${{ hashFiles('RAX3000m.config') }}
         restore-keys: |
-          ${{ runner.os }}-ccache-rax3000m-
+          ${{ runner.os }}-ccache-v2-rax3000m-
 
     - name: Initialization environment
       env:

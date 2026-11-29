@@ -51,9 +51,9 @@ jobs:
       uses: actions/cache@v4
       with:
         path: .ccache
-        key: ${{ runner.os }}-ccache-d2550-${{ hashFiles('d2550.config') }}
+        key: ${{ runner.os }}-ccache-v2-d2550-${{ hashFiles('d2550.config') }}
         restore-keys: |
-          ${{ runner.os }}-ccache-d2550-
+          ${{ runner.os }}-ccache-v2-d2550-
 
     - name: Initialization environment
       env:
@@ -189,7 +189,7 @@ jobs:
         curl -fsSL git.io/file-transfer | sh
         ./transfer wet -s -p 16 --no-progress ${FIRMWARE} 2>&1 | tee wetransfer.log
         echo "::warning file=wetransfer.com::$(cat cowtransfer.log | grep https)"
-        echo "url=$(cat wetransfer.log | grep https | cut -f3 -d" ")" >>$GITHUB_OUTPUT
+        echo "url=$(cat cowtransfer.log | grep https | cut -f3 -d" ")" >>$GITHUB_OUTPUT
 
     - name: Generate release tag
       id: tag
