@@ -18,6 +18,11 @@ on:
         description: 'SSH connection to Actions'
         required: false
         default: 'false'
+  push:
+    branches:
+      - main
+    paths:
+      - 'build-trigger-d2550.txt'
 
 env:
   REPO_URL: https://github.com/coolsnowwolf/lede
