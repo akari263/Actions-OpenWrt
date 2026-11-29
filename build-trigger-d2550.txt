@@ -1,2 +1,2 @@
-build d2550 retry at 2026-11-29T00:47:00Z
+build d2550 at 2026-11-29T00:46:00Z
 config: d2550.config
