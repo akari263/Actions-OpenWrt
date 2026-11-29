@@ -12,10 +12,6 @@ name: Build OpenWrt-x86-d2550
 
 on:
   push:
-    branches:
-      - main
-    paths:
-      - 'build-trigger-d2550.txt'
   repository_dispatch:
   workflow_dispatch:
     inputs:
