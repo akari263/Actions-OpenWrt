@@ -1,6 +1,7 @@
-rebuild 2026-11-29T06:54:11Z
+rebuild 2026-11-29T07:29:27Z
 partition: 110MB
 plugins: full (no slim)
-netdata: disabled by workflow step
-shares: SMB/NFS client only
+netdata: disabled
+config: latest local rax3000m.config
+shares: CIFS/NFS client + NFS server per local config
 gecoosac: akari263/openwrt-gecoosac patched
