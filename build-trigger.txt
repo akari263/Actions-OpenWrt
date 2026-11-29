@@ -1,4 +1,5 @@
-rebuild 2026-11-28T06:51:04Z
+rebuild 2026-11-29T06:24:14Z
 partition: 110MB
 plugins: full (no slim)
+netdata: disabled by workflow step
 gecoosac: akari263/openwrt-gecoosac patched
