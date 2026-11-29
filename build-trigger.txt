@@ -1,7 +1,7 @@
-rebuild 2026-11-29T07:29:27Z
+rebuild 2026-11-29T08:06:56Z
 partition: 110MB
 plugins: full (no slim)
 netdata: disabled
-config: latest local rax3000m.config
+config: latest local rax3000m.config + kmod-nls-utf8
 shares: CIFS/NFS client + NFS server per local config
 gecoosac: akari263/openwrt-gecoosac patched
