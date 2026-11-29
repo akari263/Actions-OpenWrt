@@ -46,6 +46,14 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
+    - name: Cache ccache
+      uses: actions/cache@v4
+      with:
+        path: .ccache
+        key: ${{ runner.os }}-ccache-rax3000m-${{ hashFiles('RAX3000m.config') }}
+        restore-keys: |
+          ${{ runner.os }}-ccache-rax3000m-
+
     - name: Initialization environment
       env:
         DEBIAN_FRONTEND: noninteractive
@@ -61,6 +69,10 @@ jobs:
         sudo -E systemctl daemon-reload
         sudo -E apt-get -qq autoremove --purge
         sudo -E apt-get clean
+        mkdir -p "$GITHUB_WORKSPACE/.ccache"
+        export CCACHE_DIR="$GITHUB_WORKSPACE/.ccache"
+        ccache -M 5G
+        echo "CCACHE_DIR=$GITHUB_WORKSPACE/.ccache" >> $GITHUB_ENV
         sudo timedatectl set-timezone "$TZ"
         sudo mkdir -p /workdir
         sudo chown $USER:$GROUPS /workdir
