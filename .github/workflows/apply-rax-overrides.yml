@@ -1,0 +1,29 @@
+name: Apply RAX3000m config overrides
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'apply-rax-overrides-trigger.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Apply overrides
+        run: python3 scripts/apply-overrides.py RAX3000m.config rax3000m-overrides.list
+
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add RAX3000m.config
+          git diff --cached --quiet || git commit -m 'ci: enable ccache and slim kernel tracing in RAX3000m.config'
+          git push

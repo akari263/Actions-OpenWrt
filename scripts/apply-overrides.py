@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Apply package/config overrides to d2550.config so it matches the local x86.config."""
-import re
+"""Apply package/config overrides to an OpenWrt .config file.
 
-CONFIG = 'd2550.config'
-LIST = 'd2550-overrides.list'
+Usage: apply-overrides.py [config] [overrides-list]
+Defaults: d2550.config, d2550-overrides.list
+"""
+import re
+import sys
+
+CONFIG = sys.argv[1] if len(sys.argv) > 1 else 'd2550.config'
+LIST = sys.argv[2] if len(sys.argv) > 2 else 'd2550-overrides.list'
 SYM = re.compile(r'^(?:# )?(CONFIG_[A-Za-z0-9_.+-]+?)(?:=| is not set$)')
 
 
@@ -39,7 +44,7 @@ def main():
 
     with open(CONFIG, 'w', encoding='utf-8', newline='\n') as fh:
         fh.write('\n'.join(out) + '\n')
-    print('applied %d overrides, %d deletions' % (len(targets), len(deletes)))
+    print('applied %d overrides, %d deletions to %s' % (len(targets), len(deletes), CONFIG))
 
 
 if __name__ == '__main__':
