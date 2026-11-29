@@ -96,6 +96,9 @@ jobs:
         cd openwrt
         $GITHUB_WORKSPACE/$DIY_P2_SH
 
+    - name: Disable netdata
+      run: sed -i 's/^CONFIG_PACKAGE_netdata=y$/# CONFIG_PACKAGE_netdata is not set/' openwrt/.config
+
     - name: Slim down packages
       if: contains(github.event.head_commit.message, '[slim]')
       run: |
