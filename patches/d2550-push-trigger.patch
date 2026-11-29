@@ -1,0 +1,16 @@
+diff --git a/.github/workflows/d2550.yml b/.github/workflows/d2550.yml
+index c90f52e..edc48a5 100644
+--- a/.github/workflows/d2550.yml
++++ b/.github/workflows/d2550.yml
+@@ -18,6 +18,11 @@ on:
+         description: 'SSH connection to Actions'
+         required: false
+         default: 'false'
++  push:
++    branches:
++      - main
++    paths:
++      - 'build-trigger-d2550.txt'
+ 
+ env:
+   REPO_URL: https://github.com/coolsnowwolf/lede
