@@ -122,6 +122,17 @@ jobs:
         find dl -size -1024c -exec ls -l {} \;
         find dl -size -1024c -exec rm -f {} \;
 
+    - name: Point ccache to the archived workspace directory
+      run: |
+        # lede rules.mk: export CCACHE_DIR := $(if CONFIG_CCACHE_DIR, ..., $(TOPDIR)/.ccache)
+        # With CONFIG_CCACHE_DIR="" the build writes to <src>/openwrt/.ccache, which actions/cache never archives.
+        # Pin it to the workspace dir that is actually restored/saved, and do it after "make defconfig".
+        sed -i "s|^CONFIG_CCACHE_DIR=.*|CONFIG_CCACHE_DIR=\"$GITHUB_WORKSPACE/.ccache\"|" openwrt/.config
+        grep -q '^CONFIG_CCACHE_DIR=' openwrt/.config || printf 'CONFIG_CCACHE_DIR="%s/.ccache"\n' "$GITHUB_WORKSPACE" >> openwrt/.config
+        mkdir -p "$GITHUB_WORKSPACE/.ccache"
+        grep -n '^CONFIG_CCACHE_DIR=' openwrt/.config
+        ccache -M 5G
+
     - name: Compile the firmware
       id: compile
       run: |
@@ -178,7 +189,7 @@ jobs:
         curl -fsSL git.io/file-transfer | sh
         ./transfer wet -s -p 16 --no-progress ${FIRMWARE} 2>&1 | tee wetransfer.log
         echo "::warning file=wetransfer.com::$(cat cowtransfer.log | grep https)"
-        echo "url=$(cat cowtransfer.log | grep https | cut -f3 -d" ")" >>$GITHUB_OUTPUT
+        echo "url=$(cat wetransfer.log | grep https | cut -f3 -d" ")" >>$GITHUB_OUTPUT
 
     - name: Generate release tag
       id: tag
