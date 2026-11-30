@@ -51,9 +51,9 @@ jobs:
       uses: actions/cache@v4
       with:
         path: .ccache
-        key: ${{ runner.os }}-ccache-v2-d2550-${{ hashFiles('d2550.config') }}
+        key: ${{ runner.os }}-ccache-v3-d2550-${{ hashFiles('d2550.config') }}
         restore-keys: |
-          ${{ runner.os }}-ccache-v2-d2550-
+          ${{ runner.os }}-ccache-v3-d2550-
 
     - name: Initialization environment
       env:
