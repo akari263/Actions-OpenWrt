@@ -138,6 +138,10 @@ jobs:
         # lede rules.mk: export CCACHE_DIR := $(if CONFIG_CCACHE_DIR, ..., $(TOPDIR)/.ccache)
         # With CONFIG_CCACHE_DIR="" the build writes to <src>/openwrt/.ccache, which actions/cache never archives.
         # Pin it to the workspace dir that is actually restored/saved, and do it after "make defconfig".
+        # defconfig drops CONFIG_CCACHE=y (it sits after the last # end-of-group marker),
+        # so restore the master switch here, after defconfig and before compile.
+        sed -i 's/^# CONFIG_CCACHE is not set$/CONFIG_CCACHE=y/' openwrt/.config
+        grep -q '^CONFIG_CCACHE=y' openwrt/.config || printf 'CONFIG_CCACHE=y\n' >> openwrt/.config
         sed -i "s|^CONFIG_CCACHE_DIR=.*|CONFIG_CCACHE_DIR=\"$GITHUB_WORKSPACE/.ccache\"|" openwrt/.config
         grep -q '^CONFIG_CCACHE_DIR=' openwrt/.config || printf 'CONFIG_CCACHE_DIR="%s/.ccache"\n' "$GITHUB_WORKSPACE" >> openwrt/.config
         mkdir -p "$GITHUB_WORKSPACE/.ccache"
