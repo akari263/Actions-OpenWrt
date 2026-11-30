@@ -72,7 +72,7 @@ jobs:
         sudo -E apt-get clean
         mkdir -p "$GITHUB_WORKSPACE/.ccache"
         export CCACHE_DIR="$GITHUB_WORKSPACE/.ccache"
-        ccache -M 5G
+        ccache -M 2G
         echo "CCACHE_DIR=$GITHUB_WORKSPACE/.ccache" >> $GITHUB_ENV
         sudo timedatectl set-timezone "$TZ"
         sudo mkdir -p /workdir
@@ -135,7 +135,7 @@ jobs:
         grep -q '^CONFIG_CCACHE_DIR=' openwrt/.config || printf 'CONFIG_CCACHE_DIR="%s/.ccache"\n' "$GITHUB_WORKSPACE" >> openwrt/.config
         mkdir -p "$GITHUB_WORKSPACE/.ccache"
         grep -n '^CONFIG_CCACHE_DIR=' openwrt/.config
-        ccache -M 5G
+        ccache -M 2G
 
     - name: Compile the firmware
       id: compile
