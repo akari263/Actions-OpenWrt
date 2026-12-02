@@ -1,0 +1,27 @@
+name: Copy config to x86.config
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'copy-x86-config-trigger.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  copy:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Copy d2550.config to x86.config
+        run: |
+          cp d2550.config x86.config
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add x86.config
+          git commit -m 'rename: copy d2550.config to x86.config'
+          git push
