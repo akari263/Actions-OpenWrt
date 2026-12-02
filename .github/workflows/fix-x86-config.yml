@@ -20,7 +20,7 @@ jobs:
       - name: Enable CIFS client, disable NFS server
         run: |
           sed -i 's/^# CONFIG_PACKAGE_kmod-fs-cifs is not set$/CONFIG_PACKAGE_kmod-fs-cifs=y/' x86.config
-          sed -i 's/^CONFIG_PACKAGE_cifsmount is not set$/CONFIG_PACKAGE_cifsmount=y/' x86.config
+          sed -i 's/^# CONFIG_PACKAGE_cifsmount is not set$/CONFIG_PACKAGE_cifsmount=y/' x86.config
           sed -i 's/^# CONFIG_PACKAGE_luci-app-cifs-mount is not set$/CONFIG_PACKAGE_luci-app-cifs-mount=y/' x86.config
           sed -i 's/^CONFIG_PACKAGE_kmod-fs-nfsd=y$/# CONFIG_PACKAGE_kmod-fs-nfsd is not set/' x86.config
           sed -i 's/^CONFIG_PACKAGE_nfs-kernel-server=y$/# CONFIG_PACKAGE_nfs-kernel-server is not set/' x86.config
