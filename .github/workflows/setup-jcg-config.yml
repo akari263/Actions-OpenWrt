@@ -1,0 +1,29 @@
+name: Setup JCG-Q30Pro config
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'setup-jcg-config-trigger.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create JCG config from RAX and apply overrides
+        run: |
+          cp RAX3000m.config JCG-Q30Pro.config
+          python3 scripts/apply-overrides.py JCG-Q30Pro.config jcg-overrides.list
+          grep -E '^CONFIG_TARGET_mediatek_filogic_DEVICE_|^CONFIG_TARGET_PROFILE=' JCG-Q30Pro.config | head -5
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add JCG-Q30Pro.config
+          git commit -m 'build: create JCG-Q30Pro.config via overrides'
+          git push
