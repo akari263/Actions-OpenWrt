@@ -2,13 +2,13 @@
 """Apply package/config overrides to an OpenWrt .config file.
 
 Usage: apply-overrides.py [config] [overrides-list]
-Defaults: d2550.config, d2550-overrides.list
+Defaults: x86.config, x86-overrides.list
 """
 import re
 import sys
 
-CONFIG = sys.argv[1] if len(sys.argv) > 1 else 'd2550.config'
-LIST = sys.argv[2] if len(sys.argv) > 2 else 'd2550-overrides.list'
+CONFIG = sys.argv[1] if len(sys.argv) > 1 else 'x86.config'
+LIST = sys.argv[2] if len(sys.argv) > 2 else 'x86-overrides.list'
 SYM = re.compile(r'^(?:# )?(CONFIG_[A-Za-z0-9_.+-]+?)(?:=| is not set$)')
 
 
