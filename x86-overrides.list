@@ -1,11 +1,85 @@
-CONFIG_CCACHE=y
-# CONFIG_KERNEL_BPF_EVENTS is not set
-# CONFIG_KERNEL_DEBUG_INFO_BTF is not set
-# CONFIG_KERNEL_DEBUG_INFO_BTF_MODULES is not set
-# CONFIG_KERNEL_FTRACE is not set
-# CONFIG_KERNEL_KPROBES is not set
-# CONFIG_KERNEL_KPROBE_EVENTS is not set
-CONFIG_NODEJS_20=y
-# CONFIG_NODEJS_24 is not set
-CONFIG_RUST_DOWNLOAD_CI_LLVM=y
-# CONFIG_RUST_USE_HOST_LLVM is not set
+DEL CONFIG_CCACHE
+CONFIG_KERNEL_BPF_EVENTS=y
+CONFIG_KERNEL_DEBUG_INFO_BTF=y
+CONFIG_KERNEL_DEBUG_INFO_BTF_MODULES=y
+CONFIG_KERNEL_FTRACE=y
+CONFIG_KERNEL_KPROBES=y
+CONFIG_KERNEL_KPROBE_EVENTS=y
+# CONFIG_NODEJS_20 is not set
+CONFIG_NODEJS_24=y
+CONFIG_PACKAGE_banip=y
+# CONFIG_PACKAGE_crowdsec-firewall-bouncer is not set
+CONFIG_PACKAGE_gawk=y
+CONFIG_PACKAGE_luci-app-banip=y
+# CONFIG_PACKAGE_luci-app-crowdsec-firewall-bouncer is not set
+# CONFIG_PACKAGE_luci-app-hqos is not set
+# CONFIG_PACKAGE_luci-i18n-banip-ar is not set
+# CONFIG_PACKAGE_luci-i18n-banip-bg is not set
+# CONFIG_PACKAGE_luci-i18n-banip-bn is not set
+# CONFIG_PACKAGE_luci-i18n-banip-ca is not set
+# CONFIG_PACKAGE_luci-i18n-banip-cs is not set
+# CONFIG_PACKAGE_luci-i18n-banip-da is not set
+# CONFIG_PACKAGE_luci-i18n-banip-de is not set
+# CONFIG_PACKAGE_luci-i18n-banip-el is not set
+# CONFIG_PACKAGE_luci-i18n-banip-es is not set
+# CONFIG_PACKAGE_luci-i18n-banip-fa is not set
+# CONFIG_PACKAGE_luci-i18n-banip-fi is not set
+# CONFIG_PACKAGE_luci-i18n-banip-fr is not set
+# CONFIG_PACKAGE_luci-i18n-banip-ga is not set
+# CONFIG_PACKAGE_luci-i18n-banip-he is not set
+# CONFIG_PACKAGE_luci-i18n-banip-hi is not set
+# CONFIG_PACKAGE_luci-i18n-banip-hu is not set
+# CONFIG_PACKAGE_luci-i18n-banip-it is not set
+# CONFIG_PACKAGE_luci-i18n-banip-ja is not set
+# CONFIG_PACKAGE_luci-i18n-banip-ko is not set
+# CONFIG_PACKAGE_luci-i18n-banip-lt is not set
+# CONFIG_PACKAGE_luci-i18n-banip-mr is not set
+# CONFIG_PACKAGE_luci-i18n-banip-ms is not set
+# CONFIG_PACKAGE_luci-i18n-banip-nl is not set
+# CONFIG_PACKAGE_luci-i18n-banip-no is not set
+# CONFIG_PACKAGE_luci-i18n-banip-pl is not set
+# CONFIG_PACKAGE_luci-i18n-banip-pt is not set
+# CONFIG_PACKAGE_luci-i18n-banip-pt-br is not set
+# CONFIG_PACKAGE_luci-i18n-banip-ro is not set
+# CONFIG_PACKAGE_luci-i18n-banip-ru is not set
+# CONFIG_PACKAGE_luci-i18n-banip-sk is not set
+# CONFIG_PACKAGE_luci-i18n-banip-sv is not set
+# CONFIG_PACKAGE_luci-i18n-banip-ta is not set
+# CONFIG_PACKAGE_luci-i18n-banip-tr is not set
+# CONFIG_PACKAGE_luci-i18n-banip-uk is not set
+# CONFIG_PACKAGE_luci-i18n-banip-vi is not set
+# CONFIG_PACKAGE_luci-i18n-banip-yua is not set
+CONFIG_PACKAGE_luci-i18n-banip-zh-cn=y
+# CONFIG_PACKAGE_luci-i18n-banip-zh-tw is not set
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-ar
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-bn
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-cs
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-da
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-de
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-es
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-fi
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-fr
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-ga
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-hu
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-it
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-ja
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-lt
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-nl
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-no
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-pl
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-pt
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-pt-br
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-ro
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-ru
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-sv
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-ta
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-tr
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-uk
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-vi
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-yua
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-zh-cn
+DEL CONFIG_PACKAGE_luci-i18n-crowdsec-firewall-bouncer-zh-tw
+CONFIG_PACKAGE_rpcd-mod-rpcsys=y
+CONFIG_QCOW2_IMAGES=y
+# CONFIG_RUST_DOWNLOAD_CI_LLVM is not set
+CONFIG_RUST_USE_HOST_LLVM=y
