@@ -11,6 +11,11 @@
 name: Build OpenWrt-x86
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'build-trigger-x86.txt'
   repository_dispatch:
   workflow_dispatch:
     inputs:
