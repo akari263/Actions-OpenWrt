@@ -6,8 +6,12 @@
 # See /LICENSE for more information.
 #
 # https://github.com/P3TERX/Actions-OpenWrt
-# File name: diy-part2.sh
-# Description: OpenWrt DIY script part 2 (After Update feeds)
+# File name: x86-2.sh
+# Description: OpenWrt DIY script part 2 for x86 (After Update feeds)
+#
+# 注意：本文件被 .github/workflows/x86.yml 的 env.DIY_P2_SH 调用。
+#   不要与仓库根目录的 diy-part2.sh 混淆（那个是 RAX3000M / JCG 用的）。
+#   d2550 的对应版本见 d2550-2.sh（保留上游默认 192.168.1.1）。
 #
 
 # Modify default IP
