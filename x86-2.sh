@@ -12,7 +12,14 @@
 
 # Modify default IP
 #sed -i 's/192.168.1.1/192.168.50.5/g' package/base-files/files/bin/config_generate
-sed -i 's/192.168.1.1/192.168.1.1/g' package/base-files/files/bin/config_generate
+sed -i 's/192.168.1.1/192.168.0.4/g' package/base-files/files/bin/config_generate
+
+# 校验：sed 静默失败时直接让构建报错，避免又刷出一个 192.168.1.1 的固件
+if ! grep -q '192\.168\.0\.4' package/base-files/files/bin/config_generate; then
+	echo "::error::default LAN IP rewrite failed (config_generate not patched)"
+	exit 1
+fi
+
 #rm -rf package/lean/luci-theme-argon
 #git clone -b 18.06 https://github.com/jerrykuku/luci-theme-argon.git package/lean/luci-theme-argon
 #git clone https://github.com/rosywrt/luci-theme-rosy.git package/lean/luci-theme-rosy
