@@ -11,6 +11,10 @@
 name: Build OpenWrt-JCG-Q30Pro
 
 on:
+  # Keep the ccache warm: GitHub evicts cache entries not accessed for 7 days.
+  # Twice a week (Sun & Wed 18:30 UTC) keeps the gap under 4 days.
+  schedule:
+    - cron: '30 18 * * 0,3'
   push:
     branches:
       - main
